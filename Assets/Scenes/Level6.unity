@@ -1125,7 +1125,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 550.5005, y: 253.00008}
+  m_AnchoredPosition: {x: 551.6, y: 253.00008}
   m_SizeDelta: {x: 1101, y: 506}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1420373403
@@ -1295,11 +1295,11 @@ Transform:
   m_GameObject: {fileID: 1694150390}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0045679635, y: 0.37000355, z: -10}
-  m_LocalScale: {x: 0.19999999, y: 0.19999999, z: 1}
+  m_LocalPosition: {x: 9.651976, y: 0.670025, z: -10}
+  m_LocalScale: {x: 1.3999999, y: 1.3999999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2040413778}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1694150392
 MonoBehaviour:
@@ -1535,7 +1535,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.3502857, y: 0.09971427, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2040413778}
@@ -2031,9 +2031,6 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1694150391}
-    - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1822323084}
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
@@ -2138,6 +2135,11 @@ MonoBehaviour:
   jumpSpeed: 12
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
+  coyoteTime: 0.1
+  jumpBufferTime: 0.1
+  cameraSmoothX: 0.12
+  cameraSmoothY: 0.08
+  cameraMaxLagY: 1.5
   fallLimit: -95.52
   respawnSoundDelay: 0.5
 --- !u!1 &2138560859
@@ -4494,3 +4496,4 @@ SceneRoots:
   - {fileID: 1109891712}
   - {fileID: 2040413776}
   - {fileID: 217041700}
+  - {fileID: 1694150391}

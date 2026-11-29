@@ -146,7 +146,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.076000005, y: 0.091142856, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 127939811}
@@ -319,9 +319,6 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 447770823}
-    - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 481384590}
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
@@ -426,6 +423,11 @@ MonoBehaviour:
   jumpSpeed: 12
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
+  coyoteTime: 0.1
+  jumpBufferTime: 0.1
+  cameraSmoothX: 0.12
+  cameraSmoothY: 0.08
+  cameraMaxLagY: 1.5
   fallLimit: -61.08
   respawnSoundDelay: 0.5
 --- !u!1 &287734476
@@ -593,11 +595,11 @@ Transform:
   m_GameObject: {fileID: 447770822}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0045679635, y: 0.37000355, z: -10}
-  m_LocalScale: {x: 0.19999999, y: 0.19999999, z: 1}
+  m_LocalPosition: {x: 8.331976, y: 1.1200249, z: -10}
+  m_LocalScale: {x: 1.3999999, y: 1.3999999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 127939811}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &447770824
 MonoBehaviour:
@@ -3256,3 +3258,4 @@ SceneRoots:
   - {fileID: 127939809}
   - {fileID: 662990055}
   - {fileID: 907888333}
+  - {fileID: 447770823}

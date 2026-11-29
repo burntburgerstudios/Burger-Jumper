@@ -9,6 +9,13 @@ public class PlayerMovement : MonoBehaviour
     public float jumpSpeed = 12f;
     public float fallMultiplier = 2.5f;
     public float lowJumpMultiplier = 2f;
+    public float coyoteTime = 0.1f;
+    public float jumpBufferTime = 0.1f;
+
+    [Header("Camera")]
+    public float cameraSmoothX = 0.12f;
+    public float cameraSmoothY = 0.08f;
+    public float cameraMaxLagY = 1.5f;
 
     [Header("Respawn")]
     public float fallLimit = -10f;
@@ -18,6 +25,12 @@ public class PlayerMovement : MonoBehaviour
     SpriteRenderer sr;
     Vector3 startPos;
     bool isGrounded;
+    float lastGroundedTime = float.NegativeInfinity;
+    float lastJumpPressTime = float.NegativeInfinity;
+
+    Transform cam;
+    Vector3 camOffset;
+    Vector2 camVelocity;
 
     InputAction moveAction;
     InputAction jumpAction;
@@ -28,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
         startPos = transform.position;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        anim.updateMode = AnimatorUpdateMode.Normal;
         GetComponent<Collider2D>().sharedMaterial = new PhysicsMaterial2D { friction = 0f, bounciness = 0f };
 
         moveAction = new InputAction("Move", InputActionType.Value);
@@ -65,6 +80,19 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         AudioManager.Play(Sfx.Spawn);
+        SetUpCamera();
+    }
+
+    void SetUpCamera()
+    {
+        if (Camera.main == null) return;
+
+        cam = Camera.main.transform;
+        camOffset = cam.position - transform.position;
+        cam.SetParent(null, true);
+
+        foreach (Canvas canvas in GetComponentsInChildren<Canvas>())
+            canvas.transform.SetParent(cam, true);
     }
 
     void Update()
@@ -72,6 +100,18 @@ public class PlayerMovement : MonoBehaviour
         Jump();
         UpdateAnimator();
         CheckFall();
+    }
+
+    void LateUpdate()
+    {
+        if (cam == null) return;
+
+        Vector3 target = transform.position + camOffset;
+        Vector3 p = cam.position;
+        p.x = Mathf.SmoothDamp(p.x, target.x, ref camVelocity.x, cameraSmoothX);
+        p.y = Mathf.SmoothDamp(p.y, target.y, ref camVelocity.y, cameraSmoothY);
+        p.y = Mathf.Clamp(p.y, target.y - cameraMaxLagY, target.y + cameraMaxLagY);
+        cam.position = p;
     }
 
     void FixedUpdate()
@@ -91,21 +131,25 @@ public class PlayerMovement : MonoBehaviour
 
     void Jump()
     {
-        if (jumpAction.WasPressedThisFrame() && isGrounded)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
-            isGrounded = false;
-            AudioManager.Play(Sfx.Whoosh);
-        }
+        if (isGrounded && rb.linearVelocity.y <= 0.1f) lastGroundedTime = Time.time;
+        if (jumpAction.WasPressedThisFrame()) lastJumpPressTime = Time.time;
+
+        if (Time.time - lastJumpPressTime > jumpBufferTime) return;
+        if (Time.time - lastGroundedTime > coyoteTime) return;
+
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpSpeed);
+        isGrounded = false;
+        lastJumpPressTime = lastGroundedTime = float.NegativeInfinity;
+        AudioManager.Play(Sfx.Whoosh);
     }
 
     void UpdateAnimator()
     {
-        Vector2 v = rb.linearVelocity;
-        anim.SetFloat("Speed", Mathf.Abs(v.x));
-        anim.SetFloat("YVelocity", v.y);
-        anim.SetBool("IsGrounded", isGrounded);
-        if (Mathf.Abs(v.x) > 0.1f) sr.flipX = v.x < 0;
+        float x = moveAction.ReadValue<float>() * speed;
+        anim.SetFloat("Speed", Mathf.Abs(x));
+        anim.SetFloat("YVelocity", rb.linearVelocity.y);
+        anim.SetBool("IsGrounded", isGrounded && rb.linearVelocity.y <= 0.1f);
+        if (Mathf.Abs(x) > 0.1f) sr.flipX = x < 0;
     }
 
     void CheckFall()
@@ -115,8 +159,14 @@ public class PlayerMovement : MonoBehaviour
         AudioManager.Play(Sfx.DeathVoice);
         AudioManager.Play(Sfx.Respawn, respawnSoundDelay);
 
+        rb.position = startPos;
         transform.position = startPos;
         rb.linearVelocity = Vector2.zero;
+        lastJumpPressTime = lastGroundedTime = float.NegativeInfinity;
+
+        if (cam == null) return;
+        cam.position = startPos + camOffset;
+        camVelocity = Vector2.zero;
     }
 
     void OnCollisionStay2D(Collision2D col)

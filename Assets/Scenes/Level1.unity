@@ -156,7 +156,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 77.4801, y: 36.351456}
+  m_AnchoredPosition: {x: 77.48013, y: 36.35147}
   m_SizeDelta: {x: 1101, y: 506}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &67798389
@@ -818,7 +818,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.076, y: 0.034, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1996750279}
@@ -1075,11 +1075,11 @@ Transform:
   m_GameObject: {fileID: 1812966882}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0045679635, y: 0.37000355, z: -10}
-  m_LocalScale: {x: 0.19999999, y: 0.19999999, z: 1}
+  m_LocalPosition: {x: 7.7319756, y: 1.1300249, z: -10}
+  m_LocalScale: {x: 1.3999999, y: 1.3999999, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1996750279}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1812966884
 MonoBehaviour:
@@ -1269,13 +1269,10 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1812966883}
+      addedObject: {fileID: 1643092212}
     - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 67798388}
-    - targetCorrespondingSourceObject: {fileID: 7878350319992209165, guid: 018c72d81253514479b40994e8cd855b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1643092212}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 018c72d81253514479b40994e8cd855b, type: 3}
       insertIndex: -1
@@ -1376,6 +1373,11 @@ MonoBehaviour:
   jumpSpeed: 12
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
+  coyoteTime: 0.1
+  jumpBufferTime: 0.1
+  cameraSmoothX: 0.12
+  cameraSmoothY: 0.08
+  cameraMaxLagY: 1.5
   fallLimit: -10
   respawnSoundDelay: 0.5
 --- !u!1 &2138560859
@@ -3524,3 +3526,4 @@ SceneRoots:
   - {fileID: 942372831}
   - {fileID: 1996750277}
   - {fileID: 637585007}
+  - {fileID: 1812966883}
