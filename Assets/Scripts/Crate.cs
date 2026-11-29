@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class Crate4 : MonoBehaviour
+public class Crate : MonoBehaviour
 {
-    public string message = "You Win! Time for level 4...";
-    public string nextScene = "Level4";
+    public string message = "You Win! Time for level 2...";
+    public string nextScene = "Level2";
     public float seconds = 2f;
 
     bool show;
