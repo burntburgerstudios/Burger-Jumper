@@ -524,6 +524,12 @@ MonoBehaviour:
     - m_Text: Level 7
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Level 8
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    - m_Text: Level 9
+      m_Image: {fileID: 0}
+      m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1981,6 +1987,8 @@ MonoBehaviour:
   - Level5
   - Level6
   - Level7
+  - Level8
+  - Level9
   mainMenuScene: MainMenu
 --- !u!4 &1692584054
 Transform:
@@ -2310,7 +2318,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'v0.2.5
+  m_text: 'v0.2.5-Beta2
 
     By: Burnt Burger Studios (deputyryan32)'
   m_TextDirection: 0
