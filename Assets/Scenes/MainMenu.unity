@@ -2318,9 +2318,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'v0.2.5-Beta2
+  m_text: 'v0.2.5
 
-    By: Burnt Burger Studios (deputyryan32)'
+    Burnt Burger Studios (deputyryan32)'
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
